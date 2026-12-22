@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <!-- Hujjat kodirovkasi va ekran moslashuvchanligi sozlamalari -->
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Sayt sarlavhasi (til almashganda JavaScript orqali ham yangilanadi) -->
+  <title>Anvar O'ljaboyev | Aspiring AI Developer</title>
+
+  <!-- Qidiruv tizimlari (SEO) uchun meta ma'lumotlar -->
+  <meta
+    name="description"
+    content="Anvar O'ljaboyev — Aspiring AI Developer portfoliysi. Python, Machine Learning, Deep Learning, Data Science va Software Engineering."
+  >
+  <meta
+    name="keywords"
+    content="Anvar O'ljaboyev, AI Developer, Python, Machine Learning, Deep Learning, Data Science, C++, SQL, Portfolio, SamDU"
+  >
+  <meta name="author" content="Anvar O'ljaboyev">
+  <meta name="theme-color" content="#070b14">
+
+  <!-- Sayt belgisi (favicon) — mavjud assets papkasidan olinadi -->
+  <link rel="shortcut icon" href="./assets/images/logo.ico" type="image/x-icon">
+
+  <!-- Google Fonts: Inter (Lotin, Kirill va Tojik harflarini to'liq qo'llab-quvvatlaydi) va JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Asosiy CSS uslublar fayli -->
+  <link rel="stylesheet" href="./assets/css/style.css?v=2027">
+</head>
+
+<body>
+
+  <!-- Orqa fondagi yumshoq yorug'lik va to'r effekti (faqat bezak uchun) -->
+  <div class="bg-effects" aria-hidden="true">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!--
+    #MAIN — Butun saytning asosiy qobig'i.
+    Katta ekranlarda sidebar (chapda) va main-content (o'ngda) yonma-yon joylashadi.
+  -->
+  <main class="layout">
+
+    <!-- ===================================================
+         #SIDEBAR — Profil, aloqa va ijtimoiy tarmoqlar paneli
+         =================================================== -->
+    <aside class="sidebar" data-sidebar aria-label="Profil ma'lumotlari">
+
+      <!-- Sidebar yuqori qismi: avatar, ism, lavozim va mobil tugma -->
+      <div class="sidebar-info">
+
+        <!-- Profil rasmi o'rni (hozircha monogramma, rasm keyinchalik qo'shiladi) -->
+        <figure class="avatar-box">
+          <!--
+            PROFIL RASMINI QO'SHISH UCHUN:
+            1. O'z rasmingizni ./assets/images/my-avatar.png nomida saqlang.
+            2. Quyidagi <img> qatorini kommentdan chiqaring va .avatar-placeholder ni o'chiring.
+            <img src="./assets/images/my-avatar.png" alt="Anvar O'ljaboyev" class="avatar-img" width="120" height="120">
+          -->
+          <div class="avatar-placeholder" role="img" aria-label="Anvar O'ljaboyev monogrammasi">
+            <span class="avatar-initials">AO</span>
+            <span class="avatar-ring" aria-hidden="true"></span>
+          </div>
+        </figure>
+
+        <!-- Ism, lavozim va holat nishoni -->
+        <div class="info-content">
+          <h1 class="name" title="Anvar O'ljaboyev">Anvar O'ljaboyev</h1>
+          <p class="role-badge" data-i18n="role_title">Aspiring AI Developer</p>
+          <p class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="status_label">SamDU • 3-kurs talabasi</span>
+          </p>
+        </div>
+
+        <!-- Mobil va planshet ekranlarida aloqalarni ochish/yopish tugmasi -->
+        <button
+          class="info-more-btn"
+          type="button"
+          data-sidebar-btn
+          aria-expanded="false"
+          aria-controls="sidebar-details"
+        >
+          <span data-i18n="show_contacts">Aloqalarni ko'rsatish</span>
+          <svg class="icon chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+
+      </div>
+
+      <!-- Ochiladigan/yopiladigan batafsil aloqa qismi -->
+      <div class="sidebar-info-more" id="sidebar-details">
+
+        <div class="separator"></div>
+
+        <!-- Asosiy aloqa ma'lumotlari ro'yxati -->
+        <ul class="contacts-list">
+
+          <!-- Email -->
+          <li class="contact-item">
+            <div class="icon-box" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+                <path d="m22 7-10 6L2 7"></path>
+              </svg>
+            </div>
+            <div class="contact-info">
+              <p class="contact-title" data-i18n="label_email">Email</p>
+              <a href="mailto:anvaroljaboyev05@gmail.com" class="contact-link" title="anvaroljaboyev05@gmail.com">
+                anvaroljaboyev05@gmail.com
+              </a>
+            </div>
+          </li>
+
+          <!-- Telefon raqami (ochiq ko'rsatilgan) -->
+          <li class="contact-item">
+            <div class="icon-box" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </div>
+            <div class="contact-info">
+              <p class="contact-title" data-i18n="label_phone">Telefon</p>
+              <a href="tel:+998935889507" class="contact-link">+998 93 588 95 07</a>
+            </div>
+          </li>
+
+          <!-- Yashash joyi -->
+          <li class="contact-item">
+            <div class="icon-box" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <div class="contact-info">
+              <p class="contact-title" data-i18n="label_location">Yashash joyi</p>
+              <address class="contact-value" data-i18n="location_value">Jizzax viloyati, O'zbekiston</address>
+            </div>
+          </li>
+
+        </ul>
+
+        <div class="separator"></div>
+
+        <!-- Ijtimoiy tarmoq havolalari -->
+        <ul class="social-list" aria-label="Ijtimoiy tarmoqlar">
+
+          <!-- GitHub -->
+          <li class="social-item">
+            <a
+              href="https://github.com/anvar-oljaboyev"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link"
+              aria-label="GitHub"
+              title="GitHub: anvar-oljaboyev"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"></path>
+              </svg>
+            </a>
+          </li>
+
+          <!-- Shaxsiy Telegram -->
+          <li class="social-item">
+            <a
+              href="https://t.me/Oljaboyev_Anvar_2005"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link"
+              aria-label="Telegram"
+              title="Telegram: @Oljaboyev_Anvar_2005"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path>
+              </svg>
+            </a>
+          </li>
+
+          <!-- Telegram kanal -->
+          <li class="social-item">
+            <a
+              href="https://t.me/anvar_dev_lab"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link"
+              aria-label="Telegram kanal"
+              title="Telegram kanal: @anvar_dev_lab"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path>
+                <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path>
+                <circle cx="12" cy="12" r="2"></circle>
+                <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path>
+                <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path>
+              </svg>
+            </a>
+          </li>
+
+          <!-- Instagram -->
+          <li class="social-item">
+            <a
+              href="https://instagram.com/_anvar_2005_28"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link"
+              aria-label="Instagram"
+              title="Instagram: @_anvar_2005_28"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+              </svg>
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+
+    </aside>
+
+
+    <!-- ===================================================
+         #MAIN-CONTENT — Navigatsiya va barcha bo'limlar qismi
+         =================================================== -->
+    <div class="main-content">
+
+      <!-- Navigatsiya paneli (mobilda pastda, katta ekranda yuqori o'ngda) -->
+      <nav class="navbar" aria-label="Asosiy navigatsiya">
+
+        <ul class="navbar-list" role="tablist">
+
+          <li class="navbar-item" role="presentation">
+            <button
+              class="navbar-link active"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-nav-link="about"
+              data-i18n="nav_about"
+            >Men haqimda</button>
+          </li>
+
+          <li class="navbar-item" role="presentation">
+            <button
+              class="navbar-link"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-nav-link="resume"
+              data-i18n="nav_resume"
+            >Rezyume</button>
+          </li>
+
+          <li class="navbar-item" role="presentation">
+            <button
+              class="navbar-link"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-nav-link="portfolio"
+              data-i18n="nav_portfolio"
+            >Loyihalar</button>
+          </li>
+
+          <li class="navbar-item" role="presentation">
+            <button
+              class="navbar-link"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-nav-link="blog"
+              data-i18n="nav_blog"
+            >Blog</button>
+          </li>
+
+          <li class="navbar-item" role="presentation">
+            <button
+              class="navbar-link"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-nav-link="contact"
+              data-i18n="nav_contact"
+            >Aloqa</button>
+          </li>
+
+        </ul>
+
+        <!-- 4 tilli til tanlagich (UZ / EN / RU / TJ) -->
+        <div class="lang-selector" data-lang-selector>
+          <button
+            class="lang-btn"
+            type="button"
+            id="lang-toggle-btn"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="lang-menu"
+            aria-label="Tilni tanlash"
+          >
+            <svg class="icon globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span id="current-lang">UZ</span>
+            <svg class="icon lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <!-- Til variantlari ro'yxati -->
+          <ul class="lang-dropdown" id="lang-menu" role="menu">
+            <li role="none">
+              <button type="button" class="lang-option active" role="menuitem" data-lang="uz">
+                <span class="lang-code">UZ</span>
+                <span>O'zbek</span>
+              </button>
+            </li>
+            <li role="none">
+              <button type="button" class="lang-option" role="menuitem" data-lang="en">
+                <span class="lang-code">EN</span>
+                <span>English</span>
+              </button>
+            </li>
+            <li role="none">
+              <button type="button" class="lang-option" role="menuitem" data-lang="ru">
+                <span class="lang-code">RU</span>
+                <span>Русский</span>
+              </button>
+            </li>
+            <li role="none">
+              <button type="button" class="lang-option" role="menuitem" data-lang="tj">
+                <span class="lang-code">TJ</span>
+                <span>Тоҷикӣ</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+      </nav>
+
+
+      <!-- =================================================
+           #ABOUT — Men haqimda bo'limi
+           ================================================= -->
+      <article class="page-article about active" data-page="about" role="tabpanel">
+
+        <header class="article-header">
+          <span class="section-eyebrow" data-i18n="about_eyebrow">// 01 — PROFIL</span>
+          <h2 class="h2 article-title" data-i18n="about_title">Men haqimda</h2>
+        </header>
+
+        <!-- Kirish va qisqacha biografiya -->
+        <section class="about-text">
+          <p data-i18n="bio_p1">
+            Men sun’iy intellekt va dasturiy ta’minot ishlab chiqishga qiziquvchi, doimiy o‘rganish va rivojlanishga intiluvchi dasturchiman. Asosiy e’tiborim Python, Machine Learning, Deep Learning va AI texnologiyalariga qaratilgan.
+          </p>
+          <p data-i18n="bio_p2">
+            Amaliy loyihalar yaratish orqali bilimlarimni mustahkamlab, zamonaviy va foydali AI yechimlarini ishlab chiqishni maqsad qilganman.
+          </p>
+        </section>
+
+        <!-- Haqiqiy ma'lumotlarga asoslangan qisqa ko'rsatkichlar -->
+        <section class="highlights-grid" aria-label="Asosiy ko'rsatkichlar">
+          <div class="highlight-card">
+            <span class="highlight-value" data-i18n="stat_edu_val">3-kurs</span>
+            <span class="highlight-label" data-i18n="stat_edu_lbl">SamDU • Dasturiy injiniring</span>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-value" data-i18n="stat_proj_val">2 ta</span>
+            <span class="highlight-label" data-i18n="stat_proj_lbl">Asosiy AI loyiha</span>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-value" data-i18n="stat_lang_val">3 ta</span>
+            <span class="highlight-label" data-i18n="stat_lang_lbl">Dasturlash tili (Python, C++, SQL)</span>
+          </div>
+        </section>
+
+        <!-- Asosiy yo'nalishlar / Nimalar bilan shug'ullanaman -->
+        <section class="service">
+          <h3 class="h3 section-subtitle" data-i18n="services_title">Nimalar bilan shug'ullanaman</h3>
+
+          <ul class="service-list">
+
+            <!-- 1. AI & Machine Learning -->
+            <li class="service-item">
+              <div class="service-icon-box" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a4 4 0 0 1 4 4v1a3 3 0 0 1 3 3 3 3 0 0 1-1 2.24V15a4 4 0 0 1-4 4h-1"></path>
+                  <path d="M12 2a4 4 0 0 0-4 4v1a3 3 0 0 0-3 3 3 3 0 0 0 1 2.24V15a4 4 0 0 0 4 4h1"></path>
+                  <path d="M12 2v20"></path>
+                  <circle cx="9" cy="10" r="0.8" fill="currentColor"></circle>
+                  <circle cx="15" cy="10" r="0.8" fill="currentColor"></circle>
+                  <circle cx="9" cy="15" r="0.8" fill="currentColor"></circle>
+                  <circle cx="15" cy="15" r="0.8" fill="currentColor"></circle>
+                </svg>
+              </div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title" data-i18n="serv_ai_title">AI & Machine Learning</h4>
+                <p class="service-item-text" data-i18n="serv_ai_desc">
+                  Sun'iy intellekt va mashinani o'rganish asoslarini chuqur o'rganib, amaliy AI yechimlar yaratish.
+                </p>
+              </div>
+            </li>
+
+            <!-- 2. Deep Learning -->
+            <li class="service-item">
+              <div class="service-icon-box" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="5" cy="6" r="2"></circle>
+                  <circle cx="5" cy="18" r="2"></circle>
+                  <circle cx="12" cy="12" r="2.2"></circle>
+                  <circle cx="19" cy="6" r="2"></circle>
+                  <circle cx="19" cy="18" r="2"></circle>
+                  <path d="M6.8 7.2 10.3 10.6"></path>
+                  <path d="M6.8 16.8 10.3 13.4"></path>
+                  <path d="M13.7 10.6 17.2 7.2"></path>
+                  <path d="M13.7 13.4 17.2 16.8"></path>
+                </svg>
+              </div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title" data-i18n="serv_dl_title">Deep Learning</h4>
+                <p class="service-item-text" data-i18n="serv_dl_desc">
+                  Neyron tarmoqlar va chuqur o'rganish yondashuvlari ustida izlanish va bilimni bosqichma-bosqich rivojlantirish.
+                </p>
+              </div>
+            </li>
+
+            <!-- 3. Python & Data Science -->
+            <li class="service-item">
+              <div class="service-icon-box" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                  <line x1="14" y1="4" x2="10" y2="20"></line>
+                </svg>
+              </div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title" data-i18n="serv_python_title">Python & Data Science</h4>
+                <p class="service-item-text" data-i18n="serv_python_desc">
+                  Python yordamida foydali skriptlar, botlar, avtomatlashtirish va ma'lumotlar bilan ishlash.
+                </p>
+              </div>
+            </li>
+
+            <!-- 4. Backend Development -->
+            <li class="service-item">
+              <div class="service-icon-box" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="7" rx="2"></rect>
+                  <rect x="2" y="14" width="20" height="7" rx="2"></rect>
+                  <line x1="6" y1="6.5" x2="6.01" y2="6.5"></line>
+                  <line x1="6" y1="17.5" x2="6.01" y2="17.5"></line>
+                </svg>
+              </div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title" data-i18n="serv_backend_title">Backend Development</h4>
+                <p class="service-item-text" data-i18n="serv_backend_desc">
+                  SQL va dasturiy injiniring asoslariga tayanib, tartibli va ishonchli server qismini o'rganish va qurish.
+                </p>
+              </div>
+            </li>
+
+          </ul>
+        </section>
+
+        <!-- Texnologiyalar va qiziqishlar teglari (faqat tasdiqlanganlar) -->
+        <section class="interests">
+          <h3 class="h3 section-subtitle" data-i18n="interests_title">Texnologiyalar va qiziqishlar</h3>
+          <ul class="tech-tags-list">
+            <li class="tech-tag">Artificial Intelligence</li>
+            <li class="tech-tag">Machine Learning</li>
+            <li class="tech-tag">Deep Learning</li>
+            <li class="tech-tag">Python</li>
+            <li class="tech-tag">C++</li>
+            <li class="tech-tag">SQL</li>
+            <li class="tech-tag">Data Science</li>
+            <li class="tech-tag">Backend Development</li>
+            <li class="tech-tag">Software Engineering</li>
+          </ul>
+        </section>
+
+        <!-- Kelajakdagi maqsadlar kartasi -->
+        <section class="goal-card">
+          <div class="goal-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <circle cx="12" cy="12" r="6"></circle>
+              <circle cx="12" cy="12" r="2"></circle>
+            </svg>
+          </div>
+          <div class="goal-content">
+            <h3 class="h4 goal-title" data-i18n="goals_title">Kelajakdagi maqsad</h3>
+            <p class="goal-text" data-i18n="goals_desc">
+              Professional AI Developer bo'lish, Python va sun'iy intellekt texnologiyalarini chuqur o'rganish, Machine Learning va Deep Learning bo'yicha bilimlarni rivojlantirish hamda amaliy va foydali AI loyihalar yaratish.
+            </p>
+          </div>
+        </section>
+
+      </article>
+
+
+      <!-- =================================================
+           #RESUME — Ta'lim, o'rganish yo'li, ko'nikmalar va sertifikatlar
+           ================================================= -->
+      <article class="page-article resume" data-page="resume" role="tabpanel">
+
+        <header class="article-header">
+          <span class="section-eyebrow" data-i18n="resume_eyebrow">// 02 — REZYUME</span>
+          <h2 class="h2 article-title" data-i18n="resume_title">Rezyume</h2>
+        </header>
+
+        <!-- Ta'lim bo'limi -->
+        <section class="timeline">
+          <div class="title-wrapper">
+            <div class="icon-box" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </div>
+            <h3 class="h3" data-i18n="education_title">Ta'lim</h3>
+          </div>
+
+          <ol class="timeline-list">
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title" data-i18n="edu_samdu">Samarqand davlat universiteti (SamDU)</h4>
+              <span class="timeline-date" data-i18n="edu_samdu_year">Hozirgi vaqt — 3-kurs talabasi</span>
+              <p class="timeline-text" data-i18n="edu_samdu_desc">
+                Dasturiy injiniring (Software Engineering) yo'nalishi bo'yicha tahsil olayapman.
+              </p>
+            </li>
+          </ol>
+        </section>
+
+        <!-- O'rganish yo'li va amaliy tajriba (to'qima ish joylarisiz) -->
+        <section class="timeline">
+          <div class="title-wrapper">
+            <div class="icon-box" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+              </svg>
+            </div>
+            <h3 class="h3" data-i18n="journey_title">O'rganish yo'li va amaliyot</h3>
+          </div>
+
+          <ol class="timeline-list">
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title" data-i18n="journey_ai_title">AI va Machine Learning bo'yicha mustaqil rivojlanish</h4>
+              <span class="timeline-date" data-i18n="journey_ai_period">Davom etmoqda</span>
+              <p class="timeline-text" data-i18n="journey_ai_desc">
+                Python, Machine Learning, Deep Learning va Data Science yo'nalishlarini amaliy loyihalar (AI-Bot, ZIYO-AI) orqali mustahkamlash.
+              </p>
+            </li>
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title" data-i18n="journey_se_title">Dasturlash asoslari va ma'lumotlar bazalari</h4>
+              <span class="timeline-date" data-i18n="journey_se_period">Universitet va amaliy mashg'ulotlar</span>
+              <p class="timeline-text" data-i18n="journey_se_desc">
+                C++, Python va SQL tillarida algoritmlar, ma'lumotlar tuzilmalari va dasturiy ta'minot muhandisligi asoslari.
+              </p>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Texnik ko'nikmalar (aniq tasdiqlangan daraja: o'rtacha) -->
+        <section class="skill">
+          <h3 class="h3 section-subtitle" data-i18n="skills_title">Dasturlash tillari</h3>
+
+          <ul class="skills-grid">
+
+            <li class="skill-card">
+              <div class="skill-header">
+                <h4 class="skill-name">Python</h4>
+                <span class="skill-level-badge" data-i18n="level_intermediate">O'rtacha</span>
+              </div>
+              <div class="skill-meter" role="img" aria-label="Python — o'rtacha daraja">
+                <span class="meter-seg filled"></span>
+                <span class="meter-seg filled"></span>
+                <span class="meter-seg"></span>
+              </div>
+            </li>
+
+            <li class="skill-card">
+              <div class="skill-header">
+                <h4 class="skill-name">C++</h4>
+                <span class="skill-level-badge" data-i18n="level_intermediate">O'rtacha</span>
+              </div>
+              <div class="skill-meter" role="img" aria-label="C++ — o'rtacha daraja">
+                <span class="meter-seg filled"></span>
+                <span class="meter-seg filled"></span>
+                <span class="meter-seg"></span>
+              </div>
+            </li>
+
+            <li class="skill-card">
+              <div class="skill-header">
+                <h4 class="skill-name">SQL</h4>
+                <span class="skill-level-badge" data-i18n="level_intermediate">O'rtacha</span>
+              </div>
+              <div class="skill-meter" role="img" aria-label="SQL — o'rtacha daraja">
+                <span class="meter-seg filled"></span>
+                <span class="meter-seg filled"></span>
+                <span class="meter-seg"></span>
+              </div>
+            </li>
+
+          </ul>
+        </section>
+
+        <!-- Rivojlanish va qiziqish yo'nalishlari -->
+        <section class="focus-areas">
+          <h3 class="h3 section-subtitle" data-i18n="focus_title">Asosiy qiziqish va rivojlanish yo'nalishlari</h3>
+          <ul class="focus-grid">
+            <li class="focus-item">Artificial Intelligence (AI)</li>
+            <li class="focus-item">Machine Learning (ML)</li>
+            <li class="focus-item">Deep Learning (DL)</li>
+            <li class="focus-item">Python Development</li>
+            <li class="focus-item">Data Science</li>
+            <li class="focus-item">Backend Development</li>
+          </ul>
+        </section>
+
+        <!-- Sertifikatlar va yutuqlar (keyinchalik script.js orqali oson qo'shiladi) -->
+        <section class="certificates">
+          <h3 class="h3 section-subtitle" data-i18n="certs_title">Sertifikatlar va yutuqlar</h3>
+          <div id="certificates-container"></div>
+        </section>
+
+      </article>
+
+
+      <!-- =================================================
+           #PORTFOLIO — Loyihalar va filtrlash bo'limi
+           ================================================= -->
+      <article class="page-article portfolio" data-page="portfolio" role="tabpanel">
+
+        <header class="article-header">
+          <span class="section-eyebrow" data-i18n="portfolio_eyebrow">// 03 — LOYIHALAR</span>
+          <h2 class="h2 article-title" data-i18n="portfolio_title">Loyihalar</h2>
+        </header>
+
+        <section class="projects">
+
+          <!-- Katta ekranlar uchun kategoriya filtrlash tugmalari -->
+          <ul class="filter-list" role="tablist" aria-label="Loyihalarni filtrlash">
+            <li class="filter-item">
+              <button class="filter-btn active" type="button" data-filter-btn="all" data-i18n="filter_all">Barchasi</button>
+            </li>
+            <li class="filter-item">
+              <button class="filter-btn" type="button" data-filter-btn="ai" data-i18n="filter_ai">AI Loyihalar</button>
+            </li>
+            <li class="filter-item">
+              <button class="filter-btn" type="button" data-filter-btn="bot" data-i18n="filter_bot">Botlar</button>
+            </li>
+          </ul>
+
+          <!-- Mobil ekranlar uchun maxsus select dropdown -->
+          <div class="filter-select-box">
+            <button
+              class="filter-select"
+              type="button"
+              data-select
+              aria-haspopup="listbox"
+              aria-expanded="false"
+            >
+              <span class="select-value" data-select-value data-i18n="filter_all">Barchasi</span>
+              <svg class="icon select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <ul class="select-list" role="listbox">
+              <li class="select-item">
+                <button type="button" data-select-item="all" data-i18n="filter_all">Barchasi</button>
+              </li>
+              <li class="select-item">
+                <button type="button" data-select-item="ai" data-i18n="filter_ai">AI Loyihalar</button>
+              </li>
+              <li class="select-item">
+                <button type="button" data-select-item="bot" data-i18n="filter_bot">Botlar</button>
+              </li>
+            </ul>
+          </div>
+
+          <!--
+            Loyihalar kartochkalari shu yerga script.js dagi PROJECTS massividan
+            avtomatik chiziladi (yangi loyiha qo'shish juda oson).
+          -->
+          <ul class="project-list" id="projects-grid"></ul>
+
+        </section>
+
+      </article>
+
+
+      <!-- =================================================
+           #BLOG — Maqolalar bo'limi (boshlanishida butunlay bo'sh)
+           ================================================= -->
+      <article class="page-article blog" data-page="blog" role="tabpanel">
+
+        <header class="article-header">
+          <span class="section-eyebrow" data-i18n="blog_eyebrow">// 04 — BLOG</span>
+          <h2 class="h2 article-title" data-i18n="blog_title">Blog</h2>
+        </header>
+
+        <!--
+          Blog tarkibi script.js dagi BLOG_POSTS massividan boshqariladi.
+          Massiv bo'sh bo'lganda chiroyli empty-state oynasi ko'rinadi.
+        -->
+        <section id="blog-container" aria-live="polite"></section>
+
+      </article>
+
+
+      <!-- =================================================
+           #CONTACT — Aloqa ma'lumotlari va xabar yuborish formasi
+           ================================================= -->
+      <article class="page-article contact" data-page="contact" role="tabpanel">
+
+        <header class="article-header">
+          <span class="section-eyebrow" data-i18n="contact_eyebrow">// 05 — ALOQA</span>
+          <h2 class="h2 article-title" data-i18n="contact_title">Aloqa</h2>
+        </header>
+
+        <p class="contact-intro" data-i18n="contact_intro">
+          Loyiha, hamkorlik yoki o'rganish bo'yicha savollaringiz bo'lsa, quyidagi kanallar orqali bog'lanishingiz mumkin.
+        </p>
+
+        <!-- To'g'ridan-to'g'ri aloqa kartalari -->
+        <section class="contact-cards-grid" aria-label="Aloqa kanallari">
+
+          <!-- Email kartasi -->
+          <div class="contact-card">
+            <div class="contact-card-top">
+              <div class="icon-box" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+                  <path d="m22 7-10 6L2 7"></path>
+                </svg>
+              </div>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="anvaroljaboyev05@gmail.com"
+                data-i18n="btn_copy"
+                aria-label="Emailni nusxalash"
+              >Nusxa olish</button>
+            </div>
+            <p class="contact-card-label" data-i18n="label_email">Email</p>
+            <a href="mailto:anvaroljaboyev05@gmail.com" class="contact-card-value">anvaroljaboyev05@gmail.com</a>
+          </div>
+
+          <!-- Telefon kartasi -->
+          <div class="contact-card">
+            <div class="contact-card-top">
+              <div class="icon-box" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </div>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="+998935889507"
+                data-i18n="btn_copy"
+                aria-label="Telefon raqamini nusxalash"
+              >Nusxa olish</button>
+            </div>
+            <p class="contact-card-label" data-i18n="label_phone">Telefon</p>
+            <a href="tel:+998935889507" class="contact-card-value">+998 93 588 95 07</a>
+          </div>
+
+          <!-- GitHub kartasi -->
+          <a href="https://github.com/anvar-oljaboyev" target="_blank" rel="noopener noreferrer" class="contact-card contact-card-link">
+            <div class="contact-card-top">
+              <div class="icon-box" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"></path>
+                </svg>
+              </div>
+              <span class="external-indicator" aria-hidden="true">↗</span>
+            </div>
+            <p class="contact-card-label">GitHub</p>
+            <span class="contact-card-value">anvar-oljaboyev</span>
+          </a>
+
+          <!-- Telegram kartasi -->
+          <a href="https://t.me/Oljaboyev_Anvar_2005" target="_blank" rel="noopener noreferrer" class="contact-card contact-card-link">
+            <div class="contact-card-top">
+              <div class="icon-box" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path>
+                </svg>
+              </div>
+              <span class="external-indicator" aria-hidden="true">↗</span>
+            </div>
+            <p class="contact-card-label">Telegram</p>
+            <span class="contact-card-value">@Oljaboyev_Anvar_2005</span>
+          </a>
+
+        </section>
+
+        <!-- Aloqa formasi (backend ulashga tayyor holat) -->
+        <section class="contact-form-section">
+          <div class="form-header">
+            <h3 class="h3 section-subtitle" data-i18n="form_title">Xabar yuborish</h3>
+            <p class="form-notice" data-i18n="form_notice">
+              Eslatma: forma hozircha serverga ulanmagan (kelajakda backend yoki email xizmatini ulashga tayyor). Tekshiruvdan o'tgach, tayyor xabarni email dasturingiz orqali yuborishingiz mumkin.
+            </p>
+          </div>
+
+          <!-- novalidate — brauzer standart oynasi o'rniga o'zimizning 4 tilli tekshiruvimiz ishlaydi -->
+          <form class="form" id="contact-form" data-form novalidate>
+
+            <div class="input-row">
+              <!-- Ism maydoni -->
+              <div class="form-field">
+                <label for="fullname" class="form-label" data-i18n="label_name">Ismingiz</label>
+                <input
+                  type="text"
+                  id="fullname"
+                  name="fullname"
+                  class="form-input"
+                  placeholder="Masalan: Sardor"
+                  data-form-input
+                  data-i18n-placeholder="ph_name"
+                  autocomplete="name"
+                >
+                <span class="field-error" id="error-fullname" role="alert"></span>
+              </div>
+
+              <!-- Email maydoni -->
+              <div class="form-field">
+                <label for="email" class="form-label" data-i18n="label_email_input">Email manzilingiz</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="form-input"
+                  placeholder="siz@example.com"
+                  data-form-input
+                  data-i18n-placeholder="ph_email"
+                  autocomplete="email"
+                >
+                <span class="field-error" id="error-email" role="alert"></span>
+              </div>
+            </div>
+
+            <!-- Xabar maydoni -->
+            <div class="form-field">
+              <label for="message" class="form-label" data-i18n="label_message">Xabaringiz</label>
+              <textarea
+                id="message"
+                name="message"
+                class="form-input form-textarea"
+                rows="5"
+                placeholder="Xabaringizni shu yerga yozing..."
+                data-form-input
+                data-i18n-placeholder="ph_message"
+              ></textarea>
+              <span class="field-error" id="error-message" role="alert"></span>
+            </div>
+
+            <!-- Forma natijasi (validatsiyadan keyin xabar ko'rsatish uchun) -->
+            <div class="form-feedback" id="form-feedback" hidden aria-live="polite"></div>
+
+            <!-- Yuborish tugmasi -->
+            <div class="form-actions">
+              <button class="form-btn" type="submit" data-form-btn>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+                <span data-i18n="btn_send">Xabarni tekshirish va tayyorlash</span>
+              </button>
+            </div>
+
+          </form>
+        </section>
+
+      </article>
+
+      <!-- Pastki mualliflik chizig'i -->
+      <footer class="site-footer">
+        <p>© <span id="footer-year">2026</span> Anvar O'ljaboyev · <span data-i18n="footer_note">Aspiring AI Developer</span></p>
+      </footer>
+
+    </div>
+
+  </main>
+
+  <!-- Nusxa olish va til almashish uchun qisqa bildirishnoma (toast) -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Asosiy JavaScript fayli -->
+  <script src="./assets/js/script.js?v=2027"></script>
+</body>
+
+</html>
