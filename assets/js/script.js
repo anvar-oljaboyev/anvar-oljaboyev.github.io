@@ -232,15 +232,16 @@ const translations = {
     copy_fail_toast: "Nusxa olib bo'lmadi.",
 
     form_title: "Xabar yuborish",
-    form_notice:
-      "Eslatma: forma hozircha serverga ulanmagan (kelajakda backend yoki email xizmatini ulashga tayyor). Tekshiruvdan o'tgach, tayyor xabarni email dasturingiz orqali yuborishingiz mumkin.",
     label_name: "Ismingiz",
     ph_name: "Masalan: Sardor",
     label_email_input: "Email manzilingiz",
     ph_email: "siz@example.com",
     label_message: "Xabaringiz",
     ph_message: "Xabaringizni shu yerga yozing...",
-    btn_send: "Xabarni tekshirish va tayyorlash",
+    btn_send: "Yuborish",
+    btn_sending: "Yuborilmoqda...",
+    form_ok: "Xabaringiz yuborildi!",
+    form_err: "Xabar yuborilmadi. Internetni tekshirib qayta urinib ko'ring yoki emailga yozing:",
 
     err_name_required: "Iltimos, ismingizni kiriting.",
     err_name_short: "Ism kamida 2 ta belgidan iborat bo'lsin.",
@@ -370,15 +371,16 @@ const translations = {
     copy_fail_toast: "Could not copy text.",
 
     form_title: "Send a Message",
-    form_notice:
-      "Note: this form is not connected to a live server yet (ready for future backend or email service integration). After validation, you can open your prepared message in your email app.",
     label_name: "Your Name",
     ph_name: "e.g., Alex",
     label_email_input: "Your Email",
     ph_email: "you@example.com",
     label_message: "Message",
     ph_message: "Write your message here...",
-    btn_send: "Validate & Prepare Message",
+    btn_send: "Send Message",
+    btn_sending: "Sending...",
+    form_ok: "Your message has been sent!",
+    form_err: "Message not sent. Check your connection and try again, or email:",
 
     err_name_required: "Please enter your name.",
     err_name_short: "Name must be at least 2 characters.",
@@ -508,15 +510,16 @@ const translations = {
     copy_fail_toast: "Не удалось скопировать.",
 
     form_title: "Отправить сообщение",
-    form_notice:
-      "Примечание: форма пока не подключена к серверу (готова к интеграции с backend или email-сервисом). После проверки вы сможете открыть готовое письмо в почтовом приложении.",
     label_name: "Ваше имя",
     ph_name: "Например: Алексей",
     label_email_input: "Ваш Email",
     ph_email: "vy@example.com",
     label_message: "Сообщение",
     ph_message: "Напишите ваше сообщение...",
-    btn_send: "Проверить и подготовить",
+    btn_send: "Отправить",
+    btn_sending: "Отправка...",
+    form_ok: "Ваше сообщение отправлено!",
+    form_err: "Сообщение не отправлено. Проверьте интернет и повторите или напишите на почту:",
 
     err_name_required: "Пожалуйста, введите ваше имя.",
     err_name_short: "Имя должно содержать не менее 2 символов.",
@@ -646,15 +649,16 @@ const translations = {
     copy_fail_toast: "Нусхабардорӣ нашуд.",
 
     form_title: "Фиристодани паём",
-    form_notice:
-      "Эзоҳ: форма ҳоло ба сервер пайваст нест (барои пайвасти ояндаи backend ё хидмати почта омода аст). Пас аз санҷиш паёмро дар барномаи почтаи худ кушода метавонед.",
     label_name: "Номи шумо",
     ph_name: "Масалан: Саид",
     label_email_input: "Почтаи электронии шумо",
     ph_email: "shumo@example.com",
     label_message: "Паёми шумо",
     ph_message: "Паёми худро ин ҷо нависед...",
-    btn_send: "Санҷиш ва омодасозӣ",
+    btn_send: "Фиристодан",
+    btn_sending: "Фиристода мешавад...",
+    form_ok: "Паёми шумо фиристода шуд!",
+    form_err: "Паём фиристода нашуд. Интернетро санҷед ва аз нав кӯшиш кунед ё ба почта нависед:",
 
     err_name_required: "Лутфан, номи худро ворид кунед.",
     err_name_short: "Ном бояд ҳадди аққал 2 ҳарф бошад.",
@@ -1181,7 +1185,7 @@ function setupCopyButtons() {
 
 
 /* =====================================================================
-   11. ALOQA FORMASI — VALIDATSIYA VA MAILTO TAYYORLASH
+   11. ALOQA FORMASI — VALIDATSIYA VA YUBORISH
    ===================================================================== */
 
 // Forma xabarini va xatolik matnlarini tozalash
@@ -1214,6 +1218,9 @@ function isValidEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
 }
 
+// Telegramga yuboradigan Cloudflare Worker manzili
+const WORKER_URL = "https://anvar-portfolio-bot.anvaroljaboyev05.workers.dev";
+
 // Aloqa formasini ishga tushirish
 function setupContactForm() {
   const form = document.getElementById("contact-form");
@@ -1229,7 +1236,7 @@ function setupContactForm() {
     });
   });
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     const nameVal = (document.getElementById("fullname")?.value || "").trim();
@@ -1276,23 +1283,39 @@ function setupContactForm() {
       return;
     }
 
-    // Backend hali ulanmagani uchun foydalanuvchiga rost ma'lumot berib,
-    // tayyor mailto havolasini yaratamiz.
-    const subject = encodeURIComponent(`${t("mail_subject_prefix")} ${nameVal}`);
-    const body = encodeURIComponent(
-      `${messageVal}\n\n---\n${nameVal}\n${emailVal}`
-    );
-    const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    const button = form.querySelector("[data-form-btn]");
+    const label = button.querySelector("[data-i18n]");
+    const show = (type, text) => {
+      feedback.hidden = false;
+      feedback.className = "form-feedback " + type;
+      feedback.textContent = text;
+    };
 
-    feedback.hidden = false;
-    feedback.className = "form-feedback info";
-    feedback.innerHTML = `
-      <strong>${escapeHtml(t("form_ready_title"))}</strong><br>
-      <span>${escapeHtml(t("form_ready_desc"))}</span>
-      <div class="feedback-actions">
-        <a href="${mailtoHref}" class="mailto-btn">${escapeHtml(t("btn_open_email"))} ↗</a>
-      </div>
-    `;
+    button.disabled = true;
+    label.textContent = t("btn_sending");
+    feedback.hidden = true;
+    try {
+      const res = await fetch(WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: nameVal,
+          email: emailVal,
+          message: messageVal,
+          website: form.elements.website?.value || "",
+        }),
+        signal: AbortSignal.timeout(15000),
+      });
+      const result = await res.json();
+      if (!res.ok || !result.ok) throw new Error("send failed");
+      form.reset();
+      show("success", t("form_ok"));
+    } catch {
+      show("info", t("form_err") + " " + CONTACT_EMAIL);
+    } finally {
+      button.disabled = false;
+      label.textContent = t("btn_send");
+    }
   });
 }
 

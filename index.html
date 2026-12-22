@@ -821,13 +821,11 @@
         <section class="contact-form-section">
           <div class="form-header">
             <h3 class="h3 section-subtitle" data-i18n="form_title">Xabar yuborish</h3>
-            <p class="form-notice" data-i18n="form_notice">
-              Eslatma: forma hozircha serverga ulanmagan (kelajakda backend yoki email xizmatini ulashga tayyor). Tekshiruvdan o'tgach, tayyor xabarni email dasturingiz orqali yuborishingiz mumkin.
-            </p>
           </div>
 
           <!-- novalidate — brauzer standart oynasi o'rniga o'zimizning 4 tilli tekshiruvimiz ishlaydi -->
           <form class="form" id="contact-form" data-form novalidate>
+            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
 
             <div class="input-row">
               <!-- Ism maydoni -->
@@ -888,7 +886,7 @@
                   <line x1="22" y1="2" x2="11" y2="13"></line>
                   <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
                 </svg>
-                <span data-i18n="btn_send">Xabarni tekshirish va tayyorlash</span>
+                <span data-i18n="btn_send">Yuborish</span>
               </button>
             </div>
 
